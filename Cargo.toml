@@ -25,7 +25,7 @@ chrono = {
 futures-util = "0.3"
 futures = "0.3"
 opentelemetry = { version = "0.32", default-features = false, features = ["futures"] }
-otel-wasi = { git = "https://github.com/Seamlezz/otel-wasi", rev = "fbaa862ce09198e8076d58bd814916b97153d70c" }
+otel-wasi = { git = "https://github.com/Seamlezz/otel-wasi", rev = "434c84a1eb1e5a7131ebbe991231282d2dc93cf6" }
 serde = { version = "1", features = ["derive"] }
 serde_cbor = "0.11"
 serde_json = "1"
@@ -43,7 +43,7 @@ thiserror = "2"
 tokio = { version = "1", features = ["sync"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", default-features = false, features = ["registry"] }
-wasip3 = "0.10"
+wasip3 = "0.12"
 wasmtime = {
   version = "48",
   features = [
@@ -53,4 +53,4 @@ wasmtime = {
   ]
 }
 wasmtime-wasi = { version = "48", features = ["p2", "p3"] }
-wit-bindgen = "0.63"
+wit-bindgen = "0.64"

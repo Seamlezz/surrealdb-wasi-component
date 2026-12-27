@@ -1,0 +1,48 @@
+# Publishes the WIT package when wit/world.wit names a version without a release. The crates have
+# no registry release: their consumers pin a commit of this repository.
+name: Release WIT
+
+on:
+  push:
+    branches: [main]
+    paths: ["wit/world.wit"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency: release-wit
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: version
+        run: |
+          version=$(sed -n 's/^package seamlezz:surrealdb@\([^;]*\);/\1/p' wit/world.wit)
+          [ -n "$version" ] || { echo "::error::wit/world.wit names no package version"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "wit-v$version" > /dev/null 2>&1; then
+            echo "wit-v$version is already released"
+          else
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.version.outputs.release
+        uses: ./.github/actions/devenv
+      - if: steps.version.outputs.release
+        run: devenv shell -- test-examples
+      - if: steps.version.outputs.release
+        run: devenv shell -- ghcr-login
+        env:
+          GHCR_USERNAME: ${{ github.actor }}
+          GHCR_TOKEN: ${{ github.token }}
+      - if: steps.version.outputs.release
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          devenv shell -- release-publish "$VERSION"
+          gh release create "wit-v$VERSION" --target "$GITHUB_SHA" --generate-notes

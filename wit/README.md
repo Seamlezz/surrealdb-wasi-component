@@ -10,4 +10,4 @@ The package exposes one async interface, `call`, with three functions:
 
 Parameters and live event payloads are CBOR encoded.
 
-Publish with the `release-publish` devenv script from repository root.
+`.github/workflows/release-wit.yml` publishes a new package version once it reaches `main`.

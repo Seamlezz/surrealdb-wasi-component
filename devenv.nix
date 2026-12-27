@@ -16,8 +16,7 @@ in
 
   env.WKG_CONFIG_FILE = "${config.devenv.root}/wkg-config.toml";
 
-  # curl and jq are for .github/scripts.
-  packages = [ pkgs.curl pkgs.git pkgs.jq pkgs.wkg ];
+  packages = [ pkgs.git pkgs.wkg ];
 
   scripts = {
     wit-fetch = {

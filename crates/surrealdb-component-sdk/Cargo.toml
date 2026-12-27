@@ -2,13 +2,10 @@
 name = "surrealdb-component-sdk"
 version = "0.10.0"
 edition.workspace = true
+publish = false
 license.workspace = true
 repository.workspace = true
 description = "Rust SDK for building SurrealDB WASI components"
-authors = ["Seamlezz"]
-documentation = "https://github.com/Seamlezz/surrealdb-wasi-component"
-keywords = ["component", "surrealdb", "wasi"]
-categories = ["api-bindings"]
 
 [lib]
 crate-type = ["cdylib", "rlib"]
